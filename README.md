@@ -42,6 +42,17 @@ Windows 11 hides new tray icons in the `^` overflow. Open **Settings → Persona
 - Right-clicking a menu item is normally treated by WinForms as a click, which closes the whole menu. The app cancels that close for right-clicks so the cascade stays open.
 - The Windows context menu is hosted through the shell's `IContextMenu` interfaces, so it shows exactly what Explorer would, including shell extensions.
 
+## Alternatives
+
+Drive Menu is a small, single-purpose tool. Other options worth a look:
+
+- [ExplorerPatcher](https://github.com/valinet/ExplorerPatcher) restores the Windows 10 taskbar on Windows 11, including right-click **Toolbars → New Toolbar**. It is the closest thing to the real Windows 7/10 toolbar, but it patches `explorer.exe`, so behaviour can depend on your Windows build, and Microsoft doesn't support modifying the taskbar this way.
+- [Quick Access Popup](https://www.quickaccesspopup.com/) is a popup menu of your favourite folders and files (AutoHotkey-based), opened with a hotkey or mouse button. It is built around favourites you set up, rather than browsing a whole drive.
+- [Folder Menu](https://sourceforge.net/app/folder-menu/) is another long-standing popup folder menu.
+- System Tray Menu is a free Microsoft Store app that shows a folder's contents as a tray menu.
+
+I have not tested these side by side, so check each one's own page for what it currently supports.
+
 ## License
 
 [MIT](LICENSE)
