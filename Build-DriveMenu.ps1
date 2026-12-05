@@ -1,6 +1,11 @@
 # Rebuilds DriveMenu.exe from DriveMenu.cs using the C# compiler built into Windows.
 # Stop Drive Menu first (tray icon > Exit Drive Menu), then run:  powershell -ExecutionPolicy Bypass -File Build-DriveMenu.ps1
-$dir = $PSScriptRoot
+# By default DriveMenu.exe is written next to this script; use -OutDir to build somewhere else
+# (e.g. when the source lives in WSL but the exe should stay on a normal Windows drive).
+param([string]$OutDir = $PSScriptRoot)
+$src = $PSScriptRoot
+$dir = $OutDir
+New-Item -ItemType Directory -Force $dir | Out-Null
 $csc = "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 $ico = Join-Path $dir 'DriveMenu.ico'
 
@@ -35,5 +40,5 @@ public static class IconGrab {
 }
 
 & $csc /nologo /target:winexe /optimize+ "/out:$dir\DriveMenu.exe" "/win32icon:$ico" `
-    /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:Microsoft.VisualBasic.dll "$dir\DriveMenu.cs"
+    /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:Microsoft.VisualBasic.dll "$src\DriveMenu.cs"
 if ($LASTEXITCODE -eq 0) { "Built $dir\DriveMenu.exe" } else { "Build failed" }

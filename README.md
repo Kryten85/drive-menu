@@ -25,7 +25,7 @@ powershell -ExecutionPolicy Bypass -File Build-DriveMenu.ps1
 .\DriveMenu.exe
 ```
 
-The build script also creates `DriveMenu.ico` from the standard Windows hard-drive icon the first time it runs.
+Use `-OutDir <folder>` to write the exe somewhere other than next to the script. The build script also creates `DriveMenu.ico` from the standard Windows hard-drive icon the first time it runs.
 
 To rebuild after changing the code, exit Drive Menu first (tray icon → *Exit Drive Menu*), because Windows locks a running `.exe`.
 
